@@ -1,0 +1,53 @@
+# =========================
+# .NET  Visual Studio
+# =========================
+bin
+obj
+.vs
+.user
+.suo
+.userosscache
+.sln.docstates
+
+# =========================
+# Logs
+# =========================
+.log
+
+# =========================
+# Configurações locais
+# =========================
+appsettings.Development.json
+appsettings.Local.json
+
+# =========================
+# Uploads  arquivos locais
+# =========================
+uploads
+wwwrootuploads
+
+# =========================
+# Front-end (React  Node)
+# =========================
+node_modules
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# =========================
+# Build Front-end
+# =========================
+dist
+build
+
+# =========================
+# Sistema operacional
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Outros
+# =========================
+.env
