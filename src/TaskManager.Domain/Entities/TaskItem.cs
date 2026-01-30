@@ -1,5 +1,5 @@
-﻿using TaskManager.Domain.ValueObjects;
-using TaskManager.Domain.Enums;
+﻿using TaskManager.Domain.Enums;
+using TaskManager.Domain.ValueObjects;
 
 namespace TaskManager.Domain.Entities
 {
@@ -26,12 +26,11 @@ namespace TaskManager.Domain.Entities
 
         public void Complete()
         {
+            if (Status == TaskItemStatus.Completed)
+                return;
+
             Status = TaskItemStatus.Completed;
         }
 
-        public bool IsSlaExpired()
-        {
-            return DateTime.UtcNow > SlaDeadline && Status != TaskItemStatus.Completed;
-        }
     }
 }

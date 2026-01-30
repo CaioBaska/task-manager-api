@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using TaskManager.API.DTOs;
+using TaskManager.Application.UseCases.CompleteTask;
 using TaskManager.Application.UseCases.CreateTask;
-using TaskManager.Domain.Interfaces;
+using TaskManager.Application.UseCases.GetTask;
 
 namespace TaskManager.API.Controllers;
 
@@ -10,14 +11,15 @@ namespace TaskManager.API.Controllers;
 public class TasksController : ControllerBase
 {
     private readonly CreateTaskHandler _createTaskHandler;
-    private readonly ITaskRepository _taskRepository;
+    private readonly GetTaskHandler _getTaskHandler;
+    private readonly CompleteTaskHandler _completeTaskHandler;
 
-    public TasksController(
-        CreateTaskHandler createTaskHandler,
-        ITaskRepository taskRepository)
+
+    public TasksController(CreateTaskHandler createTaskHandler, GetTaskHandler getTaskHandler, CompleteTaskHandler completeTaskHandler)
     {
+        _getTaskHandler = getTaskHandler;
         _createTaskHandler = createTaskHandler;
-        _taskRepository = taskRepository;
+        _completeTaskHandler = completeTaskHandler;
     }
 
     [HttpPost]
@@ -38,10 +40,25 @@ public class TasksController : ControllerBase
         return CreatedAtAction(nameof(GetAll), new { id }, null);
     }
 
+    [HttpPatch("{id}/complete")]
+    public async Task<IActionResult> CompleteTask(Guid id)
+    {
+        await _completeTaskHandler.HandleAsync(
+            new CompleteTaskCommand(id)
+        );
+
+        return NoContent();
+    }
+
     [HttpGet]
     public async Task<IActionResult> GetAll([FromQuery] bool? completed)
     {
-        var tasks = await _taskRepository.GetAllAsync(completed);
+        var query = new GetTasksQuery
+        {
+            Completed = completed
+        };
+
+        var tasks = await _getTaskHandler.Handle(query);
 
         var response = tasks.Select(t => new TaskResponse
         {

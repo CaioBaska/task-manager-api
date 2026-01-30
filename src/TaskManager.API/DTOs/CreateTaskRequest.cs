@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-
-namespace TaskManager.API.DTOs;
+﻿namespace TaskManager.API.DTOs;
 
 public class CreateTaskRequest
 {

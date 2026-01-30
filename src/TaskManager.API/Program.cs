@@ -1,4 +1,3 @@
-using TaskManager.Application.UseCases.CreateTask;
 using TaskManager.Infrastructure.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,7 +7,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddInfrastructure();
-builder.Services.AddScoped<CreateTaskHandler>();
+builder.Services.AddApplication();
 
 var app = builder.Build();
 

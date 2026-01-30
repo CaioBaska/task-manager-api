@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TaskManager.Domain.Entities;
+﻿using TaskManager.Domain.Entities;
 using TaskManager.Domain.Interfaces;
 
 namespace TaskManager.Infrastructure.Persistence.InMemory
@@ -42,7 +37,6 @@ namespace TaskManager.Infrastructure.Persistence.InMemory
 
         public Task UpdateAsync(TaskItem task)
         {
-            // InMemory: nada a fazer
             return Task.CompletedTask;
         }
     }
