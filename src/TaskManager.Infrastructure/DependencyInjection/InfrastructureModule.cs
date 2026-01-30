@@ -1,8 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using TaskManager.Application.Interfaces;
 using TaskManager.Domain.Interfaces;
 using TaskManager.Infrastructure.Persistence.InMemory;
 using TaskManager.Infrastructure.Storage;
+using TaskManager.Application.Interfaces;
 
 namespace TaskManager.Infrastructure.DependencyInjection;
 

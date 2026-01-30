@@ -3,6 +3,7 @@ using TaskManager.API.DTOs;
 using TaskManager.Application.UseCases.CompleteTask;
 using TaskManager.Application.UseCases.CreateTask;
 using TaskManager.Application.UseCases.GetTask;
+using TaskManager.Domain.Interfaces;
 
 namespace TaskManager.API.Controllers;
 
